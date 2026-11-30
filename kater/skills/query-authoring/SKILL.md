@@ -60,7 +60,7 @@ For a query, first read `kater model show CONNECTION/WORKSPACE/NAME` for what it
 ## 3. If you write Kater SQL
 
 8. **Use the `KATER__` function when one exists.** `KATER__MONTH`, not `DATE_TRUNC`. `KATER__PREVIOUS_PERIOD` and `KATER__PERCENT_CHANGE`, not a self-join or `SUM(IFF(month = …))`. `KATER__RANK`, `KATER__WINDOW_AGGREGATION` and `KATER__LAG`, not `RANK()` or `SUM() OVER`. `KATER__IS_GREATER_THAN` and `KATER__IS_IN_TOP` for conditions. Write a filter as a call from vfs://guides/filters.md, not a bare WHERE. Where your SQL computes what a date's grain or a window function does, `kater model inspect FILE` gives the hint `kater_function_available`. Apply its fix with `kater model edit QUERY --path FILE --fix ID --write`.
-9. **Select a field bare.** `a.spend` passes the measure through. Write `EVAL(a.spend)` only inside an expression, or in HAVING, QUALIFY or ORDER BY.
+9. **Select a field bare.** `a.spend` passes the measure through. Write `EVAL(a.spend)` only inside an expression, or in HAVING, QUALIFY or ORDER BY. A conditional sum, `SUM(IFF(cond, a.spend, 0))`, is `EVAL(a.spend, SET(...))`, which keeps the grouping where `SET_CUSTOM` or `CLEAR()` drops it (vfs://guides/measure.md, "Modifiers and the grouping").
 10. **Do not name a field.** Write `expression AS "Label"`. The compiler makes the field's name from the formula, step words first and then each field it reads once, such as `round__revenue`, and sets its type from its formula. The words after `AS` are the label only. Keep a name the writer generates, such as `running_sum__revenue`.
 11. **Name a field only when a later query reads it, or it is a definition to reuse.** Then:
     - A reader must compute it again at its own grouping, such as a ratio of measures: a named `MEASURE`.

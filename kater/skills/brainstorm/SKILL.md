@@ -70,7 +70,7 @@ kater diff --left connections/<connection>/users/<email>/brainstorm/promote_roas
 
 - **Sides.** Name each side by its complete path: a scratch statement as `FILE#N`, counting from 0, or a query as `<workspace>/<name>`, its workspace's folder and its name, never its file. With a workspace folder on both sides, their queries pair by name.
 - **Verdicts.** Each pair is `same`, `different` with its first 50 differences, or `refused` with why, such as a side that does not compile. A refused pair does not stop the others. Across two workspaces, a query only one has is `only_left` or `only_right`, which makes the two different. Across a copy and the workspace it copies, `changed` marks each query the copy changed, and the card opens on one of them.
-- **Rows** pair on the dimensions both sides return, or on `--key`; with none, they diff as multisets. `--column LEFT=RIGHT` pairs columns of different names.
+- **Rows** pair on the dimensions both sides return, or on `--key`; with none, they diff as multisets. `--column LEFT=RIGHT` pairs columns of different names; columns left over pair by the source field each shows as it is.
 - **Numbers** are diffed at their format's decimal places, as a stakeholder sees them. `--precision N` diffs finer.
 - **Inputs.** Each side runs at its defaults, with its own filters on. `--parameter NAME=VALUE` sets a parameter on every side that declares it.
 - **Record the verdict** in the note, such as "weekly ROAS from the measure vs the inline ratio: same, 13 rows". Never the rows.
