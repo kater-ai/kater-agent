@@ -1,13 +1,15 @@
 ---
 name: powerpoint
-description: "PowerPoint template. Use it when the person asks for: Slides, a deck."
+description: "PowerPoint template. Use it when the person asks for: A deck to share by its link."
 ---
 
 This skill is Kater's guide `vfs://guides/powerpoint.md`.
 
 ## PowerPoint template
 
-A deck is an app page laid out as widescreen slides. On screen each slide is 1280 by 720 pixels, shown smaller in a narrow window, with its speaker notes under it. **File → Export → PowerPoint** writes the deck out as a `.pptx` file that opens in PowerPoint, Keynote and Google Slides. Export also writes the deck as a PDF, a slide a page, as Markdown and as an Excel workbook of its figures. The page names the template on its root:
+A deck kept in Kater to share by its link is an app page laid out as widescreen slides; its save writes its citations. Slides or a sheet for the person's own agent are a file that the host draws, not this template: cite each number with `kater cite` before you write it, each field by its name, and end the last slide with the Sources text that `kater cite` returns.
+
+On screen each slide is 1280 by 720 pixels, shown smaller in a narrow window, with its speaker notes under it. **File → Export → PowerPoint** writes the deck out as a `.pptx` file that opens in PowerPoint, Keynote and Google Slides. Export also writes the deck as a PDF, a slide a page, as Markdown and as an Excel workbook of its figures. The page names the template on its root:
 
 ```html
 <html lang="en" kater-template="powerpoint" data-theme="light">
