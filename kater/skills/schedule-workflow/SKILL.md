@@ -28,12 +28,11 @@ Use this when the person wants a workflow to run on its own, or wants to change,
    - **Its steps,** such as another metric or a shorter brief: `kater workflow save <key> --file -`.
    - **When it runs:** `kater workflow save <key> --cron "<cron>" --timezone <zone>`. A workflow runs at most once an hour.
    - **Its name:** `kater workflow save <key> --label "<name>"`.
-   - **A watch's line or metric,** for a watch that exists: `kater workflow save <key> --line <number>`, `--direction below|above`, `--metric <query>.<field>` or `--alert inbox|slack`. A watch has no steps to change: they are written from these.
    - **Pause or resume:** `kater workflow pause <key>`, `kater workflow resume <key>`. A paused workflow's times are skipped, and a resume does not run the times it skipped.
    - **Stop for good:** `kater workflow save <key> --no-schedule`, so it runs only when someone asks. A snapshot workflow always has a schedule: pause it.
 3. **Their own, or shared.** They change only their own, in their own folder (`connection.folder` of `kater_start`), `connections/<connection>/users/<email>/ai_tools/workflows/`. A shared workflow, in the connection's `ai_tools/workflows/`, is the organisation's template that nobody runs: to schedule it, make one of their own with `kater new workflow "<Name>" --start brief|general --cron <when> --timezone <zone> --file -`, whose steps follow the shared file ("Follow `connections/<connection>/ai_tools/workflows/<name>.md`, with these changes: …"). A Monday brief starts from [Monday Brief](vfs://guides/monday-brief.md), whose own file a person copies. Or ask the data team to change the shared one for everyone. To start from a workflow that does not follow the original's later changes, or from one that another person shared with them, `kater workflow duplicate <key> --label "<name>"` copies it into their own folder. The copy starts paused, so change it, then `kater workflow resume <key>`.
 4. **Show the change and ask once:** its name, its steps and when it runs, in words. After a yes, run the `kater workflow` command.
-5. **Check it.** `kater workflow show <key>` shows the schedule in words, who runs it and the next run, and `key_words` says which model key writes its words. When the organisation has no key for scheduled workflows, say how its runs end, as `key_words` says, and that an admin adds a key on AI settings. A watch that exists needs no model key: its metric is checked with code. Then say when it runs next and where its result arrives: a snapshot's draft, a brief's page and answer, or a general workflow's answer in their inbox, a watch's row only when it crosses, and each run on the Workflows page.
+5. **Check it.** `kater workflow show <key>` shows the schedule in words, who runs it and the next run, and `key_words` says which model key writes its words. When the organisation has no key for scheduled workflows, say how its runs end, as `key_words` says, and that an admin adds a key on AI settings. Then say when it runs next and where its result arrives: a snapshot's draft, a brief's page and answer, or a general workflow's answer in their inbox and each run on the Workflows page.
 6. **Run it now, when they want to see it work.** `kater workflow run <key>` starts a run and prints its id; `kater runs show <run>` reads it. It does not take the place of the next scheduled run.
 
 ## In their own agent, only when they ask
@@ -47,7 +46,7 @@ Never say a task is set up, changed or stopped until it is. Then each change of 
 
 ## The shape
 
-`kater new workflow` writes the frontmatter from its options and the steps from `--file`, a Markdown file, or `--file -` to read them from stdin. A general workflow's file looks like this, and a brief's has `kind: brief` too. A watch that exists has `kind: watch` and a `watch` block ([workflows](vfs://guides/workflows.md#what-a-workflow-is)).
+`kater new workflow` writes the frontmatter from its options and the steps from `--file`, a Markdown file, or `--file -` to read them from stdin. A general workflow's file looks like this, and a brief's has `kind: brief` too.
 
 ````markdown
 ---

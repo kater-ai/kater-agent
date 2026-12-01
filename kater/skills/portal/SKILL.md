@@ -85,6 +85,7 @@ Read this when the person asks "where do I …", "take me to …", "show me … 
 | Requests | `/requests` | Follows their requests to promote a field into the shared model. | `tab`, `request` |
 | Bug reports | `/reports` | Reads, sorts and searches every bug report that people in the organisation sent to Kater; closes, reopens or changes the severity of their own (an admin, of any); opens a report beside the list. | `status`, `sort`, `q`, `type`, `severity`, `by`, `report` |
 | Bug report | `/reports/<report id>` | Reads one bug report, such as `BUG-1042`, and confirms its fix. | |
+| Sources | `/sources/<id>` | A deck's or an answer's Sources, by its link. No list of citations exists yet, so the page says the address names nothing. | `citation` |
 | Profile | `/profile`, `/profile/<user id>` | Their own profile: notifications, their own Slack connection, AI app, agents and links. An admin opens another person's. | `#notifications`, `#ai`, `#agents`, `slack`, `reason`, `remove` |
 
 ### Admin

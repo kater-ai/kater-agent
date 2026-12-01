@@ -68,7 +68,7 @@ charts:
 
 - **The same fingerprint at the same index:** kept.
 - **The same fingerprint at another index:** moved there, so inserting a statement above a charted one moves its chart down.
-- **Neither:** the statement was edited, so the entry keeps following the lines it was on, and takes the statement's new fingerprint.
+- **Neither:** the statement was rewritten or deleted. The entry goes to the rewritten statement that is most alike by its own words, names and literals, and takes its new fingerprint. It goes to none, and is kept as a deleted statement's is, when too little of either statement is in the other, as after a full rewrite, or when two cannot be told apart.
 - **A deleted statement:** its entry is kept past the last statement, detached. It finds its statement again if a statement with its fingerprint comes back.
 - **No fingerprint:** a new entry takes the fingerprint of the statement it names.
 

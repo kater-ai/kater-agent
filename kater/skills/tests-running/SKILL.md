@@ -139,7 +139,7 @@ semantic.ad_reporting: 12 tests, last run 2026-09-27
 
 Ready means five things are true: every test's last run passed, and nothing it reads changed since it compiled; no drafts are left; every measure is in a checked test; at least one `same_as` test against a plain query passes; and every declared rule is pinned by a refused test. Known issues, what `kater test generate` could not write, are listed and never block it, and neither do the model's business questions no checked test answers yet, which a `Questions` line counts.
 
-"Tested" only informs. A model's Catalog page and the workspace source picker show a chip such as "12 tests, passed Sep 27", and nothing is ever refused for a model without tests.
+"Tested" only informs: nothing is ever refused for a model without tests.
 
 ## Nightly runs
 

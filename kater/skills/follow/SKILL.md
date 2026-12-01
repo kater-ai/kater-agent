@@ -11,7 +11,7 @@ A chart offers three things, and each does one thing. Say what each does, and us
 
 | What the person says | On the chart | What it does | The command |
 | --- | --- | --- | --- |
-| "Keep an eye on this", "tell me when ROAS changes", "follow this" | The star | Follows the chart or one of its numbers. They hear when it meaningfully changed. | `kater follow add` |
+| "Keep an eye on this", "tell me when ROAS changes", "follow this" | The star | Follows the chart or one of its numbers, or a whole project. They hear when it meaningfully changed. | `kater follow add` |
 | "Draw a line at 3", "show the average", "shade the target zone", "mark the day we launched" | Add marker | Draws a line or a band, a note for the chart's readers. It tells nobody. | `kater chart marker add` |
 | "Add this to the project" | Add to | Puts it in a project, a dashboard, an app or a workflow. | `kater add-to`, `kater project figure add` |
 
@@ -59,22 +59,26 @@ A marker changes how the chart looks, so it never runs the warehouse.
 ## Follow
 
 ```text
-kater follow list [--query QUERY]
+kater follow list [--query QUERY] [--project PROJECT]
 kater follow add QUERY --chart NAME
-kater follow add QUERY --figure "platform_roas:TikTok Ads" [--label ROAS]
+kater follow add QUERY
+kater follow add QUERY --figure "platform_roas:TikTok Ads" [--label "ROAS, TikTok Ads"]
+kater follow add --project lift_google_ads_roas
 kater follow change QUERY --figure "platform_roas:TikTok Ads" --low 3
 kater follow remove QUERY --figure "platform_roas:TikTok Ads"
+kater follow remove --project lift_google_ads_roas
 ```
 
 - **One word.** Following is one gesture, the star on a chart or `kater follow add`. The person invents no threshold: the number's usual range, worked out from its own periods, decides when it meaningfully changed. Never ask them for a number, and never write one for them.
-- **A chart or one number.** `--chart NAME` follows the saved chart: every number it draws. `--figure FIELD[:ROW]` follows one number, once for each command. Give one of the two, never both. A number followed alone and its chart followed too are two follows.
+- **A chart or one number.** `--chart NAME` follows the saved chart: every number it draws. `--figure FIELD[:ROW]` follows one number, once for each command. With neither, the command names the query's own chart, as the star on a chart with no saved chart does, and `change` and `remove` take it the same way. Never give both. A number followed alone and its chart followed too are two follows.
+- **A project.** `kater follow add --project PROJECT`, in place of a query, follows the project as the star on its page does: each of its figures is a number of the person's. PROJECT is its name alone when only one project they can read has it, such as `lift_google_ads_roas`, else its key, its id or its folder, as `kater project list` gives them; a name that two projects have is refused with each one's key. The figures keep the settings the project gives them, so a project follow takes only `--channel`: change a target or a range in the project. `kater follow list` shows it with the sentence of each figure and the `--project` that unfollows it. Follow the project when the person says to keep an eye on all of it, and one figure's number when they name one.
 - **Its name.** A follow takes the label its query or its chart writes, and a new label as soon as one is written. `--label` keeps your words in its place for good, so give it only when the person named the number in their own words, and never copy a label that a screen or an answer shows.
 - **What they may set.** `--low` and `--high` are a lowest and a highest, and `--percent` is how far the number may move from the period before. A percent stands alone, and a chart takes only a percent. `--better higher|lower|none` says which way is good news. `kater follow change` leaves out what stays, and `--usual-range` puts the usual range back. Set a bound only when the person says a number.
 - **Where it tells them.** The Inbox always, with no switch. `--channel` adds `brief`, `slack` or `email`, once for each place, and `inbox` alone means the Inbox only. Left out, it is the brief. Given to `change`, it replaces the places the follow has. Slack needs the organisation's Slack and their own account connected, and the command says when it does not.
 - **When it tells them.** The morning's job reads each followed query once and tells the person once on the morning a number crossed, also when the number is in their project too.
 - **What the answer says.** `kater follow add` answers where the number stands in a sentence, such as `TikTok Ads spend was $18,400 last week, inside its usual $15,000 to $21,000.`, and where it tells them, such as `Monday's brief names it when it meaningfully changes.` When they ask you to keep an eye on a number, run it, then give them both sentences as the command words them. A number not yet read answers that it is being read: say so, and do not run a query to check it. A follow that existed answers so, with the settings it has; to change them run `kater follow change`.
 - **From the goal Follow a number.** `kater start goal --shape follow --metric NAME` lists the person's followed measures and the dashboards and apps that read the metric. Find the saved chart that draws it, say which chart you will follow, and after a yes run `kater follow add QUERY --chart NAME`. Follow the chart, not a number of it, unless the person named one.
-- **What `kater_start` tells you.** Its `following` is what the person follows: how many charts and numbers, and the numbers that moved first, each as the sentence to give them. Lead with these when they ask how things are going, name a number outside what they set first, and say nothing of a number they do not follow unless they ask. `memory` in the same answer says how the company's words and the person's Memory work together. `This person follows nothing yet.` says to ask what they want to follow.
+- **What `kater_start` tells you.** Its `following` is what the person follows: how many charts, numbers and projects, and the numbers that moved first, each as the sentence to give them. Lead with these when they ask how things are going, name a number outside what they set first, and say nothing of a number they do not follow unless they ask. `memory` in the same answer says how the company's words and the person's Memory work together. `This person follows nothing yet.` says to ask what they want to follow.
 - **What they know about themselves.** `kater memory` prints what the person's agents read: Following, Suggested, About you, Your company and Learned. Print it when they ask what you know about them, and say each part in that order. To forget, take out what they name and say what you took out and how to undo it: a follow with `kater follow remove`, whose answer gives the line that follows it again, and a line of their `about.md` as [about me](vfs://guides/about-me.md) says.
 - **Which numbers people follow.** `kater follow top` is for a Developer or an Admin: a count for each number, and never who follows it: never try to find out who, with any command or file. A number that is new today and that no rule names comes with the question to answer, such as whether ROAS counts refunds. Offer to propose the rule with `kater propose rules.md`.
 - **The limit.** A person follows at most 200 numbers, charts and projects. The refusal says so and what to do.
@@ -91,4 +95,4 @@ A number that no saved chart draws is followed the same way, from a query of a w
 
 A follow is read each night. A check at an hour of their own, which is rare, is a scheduled workflow ([workflows](vfs://guides/workflows.md)).
 
-A figure in a project is checked too: a project's owner hears about each figure's alert in their Inbox with no follow of their own. See [projects](vfs://guides/projects.md).
+A figure in a project is checked too: a project's owner hears in their Inbox when one of its figures meaningfully changes, with no follow of their own. See [projects](vfs://guides/projects.md).

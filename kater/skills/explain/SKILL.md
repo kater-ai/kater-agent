@@ -28,7 +28,7 @@ Use this when the person asks what a number means, how it is calculated, or why 
    - **Where it is right:** the grain it is computed at, and anything it cannot be added across.
    - **Where it comes from:** its model, and the warehouse table under it.
    - **Whose it is:** verified, from the shared models, or computed in a workspace or a query, and so unverified.
-4. **What reads it,** when they ask or before they change it: `kater references FIELD --relation MODEL`.
+4. **What reads it,** when they ask or before they change it: `kater references FIELD --relation MODEL`. It names each model, query, chart, dashboard, app and project that reads the field and that they can open, and only counts the rest. Give the summary as it is. When the answer then says that it does not read changes in the local copy, give those words too. It also says how many people follow the field and how often what reads it was opened, where those are counted. It names no follower and no owner of a person's own workspace, so never guess who follows it or what the unnamed readers are.
 5. **Offer next:** `/check` to trace a figure to its source, or `/compare` to see it move.
 
 ## Stop conditions

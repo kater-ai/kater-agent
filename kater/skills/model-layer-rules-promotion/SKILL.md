@@ -48,3 +48,11 @@ Every promotion is proved before it is written: every model it reaches compiles 
 ### Asking the data team
 
 `kater promotion request PATH FIELD --reason "…"` is Kater's one request to the data team: it files the field or, with `--filter NAME`, the filter, and the data team reviews it in their inbox. When a person says "ask the data team to add it", name the field and the file it is in, tell the person what you send and why, and run the request through `kater_apply` after they say yes. When the shared model has the same formula already, nothing is filed and the answer names that field: tell the person to read it. Never offer to write or send a message of your own to the data team, as no tool sends one.
+
+### Who writes the Shared layer, and who approves
+
+The `shared_layer` part of `kater.config.yaml` says both, by role: read the file to see it. In their own terminal, anyone who can read the file prints it with `kater admin org shared-layer`, and a person with `settings:manage` (an Admin) changes it with that command; no MCP tool runs it. By default admins and developers write the Shared layer directly and approve their own requests.
+
+- **A held write.** A role that `direct_write` leaves out is refused with the code `shared_layer_write_held`: the role changes the Shared layer through a promotion request, which another person approves. Do not try another way to write the file. Offer the person a promotion request. The apply of an approved request writes the Shared layer for that role.
+- **A held Approve.** A requester whose role `approve_own_requests` leaves out has Approve and Deny held on their own request, with the reason. Another person who can change the Shared layer decides it.
+- **A refused setting change.** The code `shared_layer_setting` means the change would alter the `shared_layer` part, and the person lacks `settings:manage`. Tell them to ask a person with it to run the command in their own terminal, and leave the part as it was.
