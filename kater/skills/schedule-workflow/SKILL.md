@@ -13,7 +13,7 @@ A scheduled workflow is one file in Kater, which holds its steps and its `schedu
 
 - **Snapshot:** saves the numbers and words of one app (`writes`), and its draft waits in the owner's inbox.
 - **Brief:** a page and an answer for its owner each time (`kind: brief`), as [Monday Brief](vfs://guides/monday-brief.md) writes. [digest](vfs://guides/digest.md) works one out.
-- **Refresh:** saved queries that each run runs again (`refreshes`), so each keeps its new rows and count, with no model key and no steps.
+- **Refresh:** queries that each run runs again (`refreshes`), so each keeps its new rows and count, with no model key and no steps.
 - **General:** any steps the person writes, with its answer in their inbox.
 
 What each kind's file holds and every `kater workflow` command are in vfs://guides/workflows.md.
