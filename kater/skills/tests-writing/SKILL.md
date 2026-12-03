@@ -59,11 +59,11 @@ A test is `model_type: test`. Nothing reads it: it is not in pickers, completion
 | `model_type` | yes | `test` |
 | `description` | no | What you checked the answer against. It is never written for you. |
 | `tags` | no | Model tags, for selecting tests with `--select tag:KEY=VALUE`. |
-| `model` | yes | The model the test tests, `<kind>.<name>`: `semantic.NAME` or `kater_dataset.NAME`. Every test of one file names the same model. A connection workspace's tests name none: they read its root. |
+| `model` | yes | The model the test tests, `<kind>.<name>`: `semantic.NAME` or `kater_dataset.NAME`. Every test of one file names the same model. A workspace's test names its own workspace, `workspace.NAME`, and reads its root. |
 | `question` | no | The model's business question the test answers, word for word. `kater test generate --from-questions` writes it for each question, and `--question TEXT` for one. |
 | `draft` | no | `true` until you have checked the answer. Drafts run and report. A draft can leave out `expect` while you write it: its first run that returns rows records them. |
 | `as_of` | no | The day the test takes as today, such as `'2026-09-27'`, or a date and time. It pins relative dates. |
-| `inputs` | no | Only in a connection workspace: `parameters` and `filters`, what the root runs with. |
+| `inputs` | no | Only in a workspace: `parameters` and `filters`, what the root runs with. |
 | `given` | no | A fixture: each table the model reads, with the rows it holds instead. Every other table it reads is empty. |
 | `picker` | a picker, SQL, or both | A `query.new` request without `namespace`, `name` or `dry_run`: `fields`, `conditions`, `group`, `order`, `limit`. |
 | SQL body | a picker, SQL, or both | Hand-written Kater SQL that reads the model. |
@@ -109,7 +109,7 @@ Each side of a test that runs filters the model's date field to the same closed 
 - a WHERE in Kater SQL: `BETWEEN` two dates, or `KATER__IS_BETWEEN`
 - a WHERE in a plain query: `BETWEEN` two dates, or a lower and an upper bound on one column
 - a relative window, pinned by `as_of`: `is_within_last` with `complete: true`, or bounds that count from `CURRENT_DATE`
-- in a connection workspace, a root filter the test's `inputs` turn on over a closed range
+- in a workspace, a root filter the test's `inputs` turn on over a closed range
 
 A test without one, or whose sides read different ranges, is refused when it is saved and when it runs. A range that ends within 30 days of today gets a warning, because ad platforms restate recent conversions. A refused test only compiles, so it needs no range. A fixture's tables hold only the rows it gives, so its answer cannot move, and it needs none either.
 
@@ -168,9 +168,9 @@ expect:
 
 The example pins a real problem: an account that reports two currencies on one day joins every ad row to both, so its spend is counted twice.
 
-## Tests of a connection workspace
+## Tests of a workspace
 
-A connection workspace can be read by stakeholders when grants allow it, so its root's parameters and filters can be tested too. Its tests live in the workspace, in `workspaces/<workspace>/tests/<root>.sql`, named after the root, and read it the way a stakeholder's query there does:
+A workspace's root can be tested, with its parameters and filters: a connection workspace's, which stakeholders read when grants allow it, or your own, such as one that declares a field the shared model has not. Its tests live in the workspace, in `workspaces/<workspace>/tests/<root>.sql`, named after the root, and read it the way a stakeholder's query there does:
 
 ```sql
 ---
@@ -202,7 +202,7 @@ GROUP BY
 - **`inputs`** gives what a stakeholder's run gives: each parameter's value, and the optional filters to turn on. A required filter is always on, and a parameter left out takes its default.
 - **The fixed row set can come from the root.** Here the `reporting_date` filter, the last 1 complete month, holds the date to July 2026, so the SQL needs no range of its own. Its window is relative, so `as_of` pins it.
 - **A picker writes a query in the workspace,** reading its root, and SQL reads `workspace.<root>`. A `same_as.sql` can read the root or any shared model.
-- **Save as test** asks where the test goes: your own tests of the shared model the root reads, the shared layer's file if you edit the shared models, or, from a query in a connection workspace, the workspace itself.
+- **Save as test** asks where the test goes: your own tests of the shared model the root reads, the shared layer's file if you edit the shared models, or, from a query in a workspace, the workspace itself.
 
 `kater test generate` scaffolds only shared models' tests. A workspace's show what its root adds on top of the model, so they are written by hand or saved from a query.
 
