@@ -7,7 +7,7 @@ This skill is Kater's guide `vfs://guides/dataset__kater.md`.
 
 # Standard Kater dataset
 
-Read `kater model show kater_dataset.NAME` for the dataset's card: its source database model, required filters and fields. A field's card shows its Expression and breadcrumbs, derived from its SQL. Read the database model's card for the warehouse table and columns; each part's chip opens that part's own card in the portal.
+Read `kater model show kater_dataset.NAME` for the dataset's card: its source database model, required filters and fields. A field's card shows its Expression and formula steps, derived from its SQL. Read the database model's card for the warehouse table and columns; each part's chip opens that part's own card in the portal.
 
 A standard dataset enriches one physical table under the central [model policy](vfs://guides/model-layer-rules.md). `kater sync --resource-type kater_dataset` writes it from the table's DDL and keeps what you add after the columns. Through the Kater MCP, `kater sync` runs only with `--dry-run`, so ask a person to run it. Every physical column must appear first, unchanged, in a `DIMENSION('physical_name', source.column)` declaration. The literal must keep the physical identifier's identity; AS is only a display label. An unquoted name is written in lower case, and a quoted one exactly, with SQL identifier/literal escaping, never slugging.
 

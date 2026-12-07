@@ -13,7 +13,7 @@ Add the minimum reusable selected-workspace root interface required by a built a
 
 ## Procedure
 
-Read the workspace's parts with `kater model show CONNECTION/WORKSPACE`. A field's definition card includes its breadcrumbs from the SQL, including the steps its source made. Change a source's step in the source's layer. A field whose value is hand-written SQL keeps that SQL as its start; do not invent a separate list of steps for it.
+Read the workspace's parts with `kater model show CONNECTION/WORKSPACE`. A field's definition card includes its formula steps from the SQL, including the steps its source made. Change a source's step in the source's layer. A field whose value is hand-written SQL keeps that SQL as its start; do not invent a separate list of steps for it.
 
 1. Confirm the selected workspace, as the run recorded it, is a writable personal workspace. Read its authored root `workspace.sql`, generated semantic contract state, and every semantic object-status row for that workspace. A workspace this run did not create already answers someone's questions: change its root in a copy first (`kater brainstorm copy WORKSPACE --topic TOPIC`, vfs://guides/brainstorm.md), prove the copy's queries keep their numbers with `kater diff --left WORKSPACE --right COPY`, and after the user's yes write the copy back with `kater workspace apply COPY` (dry run first), then diff again.
 2. Reuse the one typed shared source selected by the workspace declaration. A root without one gets it from `workspace.source` (`kater workspace source use MODEL --scope WORKSPACE`): a readable same-connection semantic or Kater dataset, including custom SQL. A dataset requires no semantic intermediate. The `SELECT *` it writes passes the source's measures through.

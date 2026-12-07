@@ -9,7 +9,7 @@ This skill is Kater's guide `vfs://guides/semantic-model.md`.
 
 In a person's own terminal, `kater new semantic-model` writes the file. Through the Kater MCP, write the whole file with `kater source write connections/<connection>/modeling/kater_objects/semantic_models/NAME.sql --text-file -` through `kater_apply`, after the person says yes.
 
-Read `kater model show semantic.NAME` for the model's card: its source models or SQL, relationships, required filters and fields, in the order the model works them out. Each part opens its own card in the portal. `kater model explain FIELD --relation semantic.NAME` reads a field's definition and its breadcrumbs, including the steps a source made. Change a source's step in its own layer; the model's SQL is the only record of how its fields are made.
+Read `kater model show semantic.NAME` for the model's card: its source models or SQL, relationships, required filters and fields, in the order the model works them out. Each part opens its own card in the portal. `kater model explain FIELD --relation semantic.NAME` reads a field's definition and its formula steps, including the steps a source made. Change a source's step in its own layer; the model's SQL is the only record of how its fields are made.
 
 Shared semantics compose the sources permitted by the [central model policy](vfs://guides/model-layer-rules.md). They cannot introduce workspace parameters or optional filters. Required literal restrictions and named relationships remain attached to their defining stage.
 
