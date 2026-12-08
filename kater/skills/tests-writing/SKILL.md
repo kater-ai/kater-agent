@@ -209,7 +209,7 @@ GROUP BY
 ## How answers compare
 
 - **Columns compare by position.** Each name in `columns` must be that output's field name, as the writer spells it: `sum__spend`. A reordered SELECT fails with "Column 4 is sum__clicks, expected sum__spend."
-- **Numbers compare at the precision a stakeholder sees:** each field's `@format`, cents for `currency(…, 2)` and whole numbers for `number(0)`. Without a format, relative 1e-9 applies. `tolerance` overrides both for a column.
+- **Numbers compare at the precision a stakeholder sees:** each field's SQL `places` (from `KATER__ROUND`, `KATER__PERCENT` or a `DECIMAL` scale) and currency minor units. Without a scale or currency, relative 1e-9 applies. `tolerance` overrides both for a column.
 - **Order matters only when the query orders.** Without ORDER BY, rows compare as a multiset, and a row that matches none is paired with its closest row, so a moved number shows as that one cell. With a LIMIT, the runner warns when the first row past the cut ties with the last row kept.
 - **Dates are ISO strings; NULL is `null`.** The runner warns above 100 expected rows.
 - **Values must fit the types the query declares.** On a warehouse run, each value must fit the physical type its output declares, as the query's own run keeps it. A value in another type fails the test with "Query values do not fit amount's declared physical type.", even when it reads the same, such as a `ROUND` that returns a DOUBLE where the output declares DECIMAL(18,0). A local run does not check this, because DuckDB's types stand in for the warehouse's there.

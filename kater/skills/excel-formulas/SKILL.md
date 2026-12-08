@@ -18,8 +18,10 @@ SELECT
   shop.region,
   EVAL(shop.sum__amount),
   EVAL(shop.count_distinct__order_id),
-  CUSTOM_CALCULATION('order_value', EXCEL('=ROUND([@sum__amount]/[@count_distinct__order_id], 2)')) AS "Order Value",
-  CUSTOM_CALCULATION('change', EXCEL('=[@sum__amount]-[@sum__amount:-1]')) AS "Change"
+  -- @label Order Value
+  CUSTOM_CALCULATION('order_value', EXCEL('=ROUND([@sum__amount]/[@count_distinct__order_id], 2)')),
+  -- @label Change
+  CUSTOM_CALCULATION('change', EXCEL('=[@sum__amount]-[@sum__amount:-1]'))
 FROM workspace.shop AS shop
 GROUP BY shop.region
 ORDER BY 2 DESC
@@ -51,12 +53,12 @@ One formula fills its column. Typed on any row, it is what every row of the colu
 
 A file names a column by its field name, so a column that moves breaks nothing. The formula bar shows letters, and turns them into names when the formula is written.
 
-- Write a column's field name, the key that the contract gives it (`kater model inspect FILE --feature contract`): `EVAL(shop.sum__amount) AS "Revenue"` is `[@sum__amount]`, and `KATER__MONTH(shop.order_month) AS "Month"` is `[@order_month]`. A column over two fields or more has its made name, such as `[@add__amount__other]`. The words after a column's `AS` are its label. A formula reads them too, as Excel reads a header, only for a plain column or expression, such as `EVAL(m.revenue) * 2 AS "Twice"`, and only while no column's key is that name and no other column writes them: words that two columns write are refused. The `AS` of a `MEASURE`, a `DIMENSION` or a `CUSTOM_CALCULATION`, which each column that the formula bar adds is, is a label that no formula reads: read such a column by its name.
-- A reference reads a name in any case, with or without the quotes its SQL has. The formula bar writes the name as the contract spells it, and a new label changes no formula.
-- A column that is no field, such as `shop.amount * 2 AS "Double"`, has a made name (`contract`), and its formula reads that name. A second column of one field takes its name from its alias (R-PLAIN-5), and the contract says so.
+- Write a column's field name, the key that the contract gives it (`kater model inspect FILE --feature contract`): `EVAL(shop.sum__amount)` is `[@sum__amount]`, and `KATER__MONTH(shop.order_month)` is `[@order_month]`. A column over two fields or more has its made name, such as `[@add__amount__other]`. A structural `AS` alias on a plain column or expression, such as `EVAL(m.revenue) * 2 AS twice`, can also be referenced in `EXCEL(...)` within the same `SELECT` (as Snowflake lateral aliases work), while no column's key is that name and no other column writes it: a duplicate alias is refused. Display labels live in own-line `-- @label <text>` directives and are never read by formulas.
+- A reference reads a name in any case, with or without the quotes its SQL has. The formula bar writes the name as the contract spells it, and a new `-- @label` changes no formula.
+- A column that is no field, such as `shop.amount * 2`, has a made name (`contract`), and its formula reads that name. A second column of one field gets a deterministic numbered key (`amount_2`, with `field_selected_twice`), regardless of any structural `AS` alias, and the contract says so.
 - When the query shows one field in more than one column, the contract says which column keeps the field's name, and a formula that reads the name reads that column.
 - "The row above" follows the query's `ORDER BY`. A query with no `ORDER BY` has the compiler's default order, so no formula needs a sort of its own. The values change when the sort does. A formula in a SELECT inside the query gets no default order, so that SELECT needs an `ORDER BY`. For "the previous month, however the table is sorted", use the Lag and period operations instead.
-- A row's number in the sheet is its place in the query's order. Rows that Find's "Only matching rows" hides and a sort on screen (its mark says "Sorted on screen") never change it, so a reference and the address's `row` name the same row.
+- A row's number in the sheet is its place in the query's order. Rows that Find's "Only matching rows" hides never change it, so a reference and the address's `row` name the same row.
 - `SUM([revenue])` adds up the values shown. `[#total revenue]` is the measure at the total's grain, which is the right denominator for an average, a ratio or a distinct count. A measure evaluated with a modifier, such as `EVAL(shop.sum__amount, SET(shop.region = 'EMEA'))`, has no total, and nor has an Excel formula over a measure or SQL that reads one, such as `=[@sum__amount]*2`: select the measure with no modifier and read that column's total. A SQL calculation over a measure, such as `-EVAL(shop.sum__amount)`, has a total: the calculation worked out again over every row. So has a measure that the query declares with `MEASURE`, except where the compile names a part that it cannot total yet, such as an aggregate of its own over a model with a join.
 - Row 1 has no row above and the last row has no row below, so a value that reads past them is empty. The formula bar shows such a reference as `#REF!`, as Excel does: `[@a]-[@a:-1]` reads `=B1-#REF!` on row 1. A file never holds `#REF!`, and a formula that holds one is refused.
 - A sort by a formula that reads another row is refused, by its name and by its place: "The query is sorted by this column, and its formula reads another row in that order. Sort by another column." A formula that names its own column is refused too.
@@ -68,7 +70,7 @@ A file names a column by its field name, so a column that moves breaks nothing. 
 ## Functions
 
 - Logic: `IF`, `IFS`, `SWITCH`, `AND`, `OR`, `NOT`, `IFERROR`, `IFNA`, `ISBLANK`.
-- Math: `ABS`, `ROUND`, `ROUNDUP`, `ROUNDDOWN`, `TRUNC`, `INT`, `CEILING`, `FLOOR`, `MOD`, `POWER`, `SQRT`, `EXP`, `LN`, `LOG`, `LOG10`, `SIGN`.
+- Math: `ABS`, `ROUND`, `ROUNDUP`, `ROUNDDOWN`, `KATER.PERCENT`, `TRUNC`, `INT`, `CEILING`, `FLOOR`, `MOD`, `POWER`, `SQRT`, `EXP`, `LN`, `LOG`, `LOG10`, `SIGN`.
 - Text: `LEFT`, `RIGHT`, `MID`, `LEN`, `LOWER`, `UPPER`, `PROPER`, `TRIM`, `CONCAT`, `CONCATENATE`, `SUBSTITUTE`, `REPLACE`, `FIND`, `SEARCH`, `EXACT`, `REPT`, `TEXT`, `VALUE`.
 - Date and time: `DATE`, `YEAR`, `MONTH`, `DAY`, `HOUR`, `MINUTE`, `SECOND`, `TODAY`, `NOW`, `EDATE`, `EOMONTH`, `WEEKDAY`, `WEEKNUM`, `NETWORKDAYS`, `DAYS`, `DATEDIF`.
 - Over rows: `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `MEDIAN`, `STDEV`, `STDEV.S`, `STDEV.P`, `VAR`, `VAR.S`, `VAR.P`, `SUBTOTAL`, `OFFSET`, `RANK`, `RANK.EQ`, `SUMIF`, `SUMIFS`, `COUNTIF`, `COUNTIFS`, `AVERAGEIF`, `AVERAGEIFS`, `MINIFS`, `MAXIFS`, `MATCH`, `INDEX`, `XLOOKUP`.

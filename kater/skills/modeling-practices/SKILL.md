@@ -28,7 +28,7 @@ How to model data so that it is grouped, formatted and compared the way a person
 
 ### Amounts and units
 
-- Keep an amount's unit, such as its currency, as a field beside it, and format the amount by that field: `-- @format currency(union__currency, 2)`. (Case 3)
+- Keep an amount's unit, such as its currency, as a field beside it, and format the amount by that field: `-- @format currency(union__currency)`. (Case 3)
 - An amount adds up only within one unit. Declare that on the measure with `NOT_ADDITIVE_ACROSS(unit)`, and group or filter by the unit in each query that totals it. (Case 3)
 
 ## Cases
@@ -64,6 +64,6 @@ How to model data so that it is grouped, formatted and compared the way a person
 **The problem.** A total of Spend over all accounts adds US dollars to other currencies, which gives a figure in no currency.
 
 **The practice.**
-- Keep Currency as a field, and format Spend by it: `-- @format currency(union__currency, 2)`.
-- Declare the rule on the measure: `MEASURE('sum__spend', SUM(base.spend), NOT_ADDITIVE_ACROSS(union__currency)) AS "Spend"`. A query that adds Spend across Currency is then refused with `not_additive_across`, with a fix that groups by it.
+- Keep Currency as a field, and format Spend by it: `-- @format currency(union__currency)`.
+- Declare the rule on the measure: `-- @label Spend` above `MEASURE('sum__spend', SUM(base.spend), NOT_ADDITIVE_ACROSS(union__currency))`. A query that adds Spend across Currency is then refused with `not_additive_across`, with a fix that groups by it.
 - Each query that totals spend groups by Currency or filters to one, as `monthly_paid_spend` groups by it.

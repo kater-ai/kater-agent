@@ -24,13 +24,16 @@ model_type: semantic
 ---
 SELECT
   s.region,
-  DIMENSION('territory', s.region) AS "Sales territory",
-  s.revenue AS "Revenue",
-  MEASURE('net_revenue', EVAL(s.revenue) - EVAL(s.refunds)) AS "Net revenue"
+  -- @label Sales territory
+  DIMENSION('territory', s.region),
+  -- @label Revenue
+  s.revenue,
+  -- @label Net revenue
+  MEASURE('net_revenue', EVAL(s.revenue) - EVAL(s.refunds))
 FROM kater_dataset.sales AS s
 ```
 
-The first projection evaluates and preserves the dataset dimension's key. The second intentionally creates a semantic-owned dimension. The third passes the dataset measure through: it keeps the dataset measure's key and adds this model's context, such as its WHERE. A star does the same for every measure. The fourth creates a semantic-owned reusable recipe with the dataset measures as dependencies. AS labels do not alter any of these identities. Declare a new measure only when the definition changes, and give it a new name: a `MEASURE` or `DIMENSION` with the name of a field of a model it reads shadows that field, with the warning `field_name_in_scope`.
+The first projection evaluates and preserves the dataset dimension's key. The second intentionally creates a semantic-owned dimension. The third passes the dataset measure through: it keeps the dataset measure's key and adds this model's context, such as its WHERE. A star does the same for every measure. The fourth creates a semantic-owned reusable recipe with the dataset measures as dependencies. Own-line `-- @label` directives do not alter any of these identities, and `AS` is refused on declarations. Declare a new measure only when the definition changes, and give it a new name: a `MEASURE` or `DIMENSION` with the name of a field of a model it reads shadows that field, with the warning `field_name_in_scope`.
 
 Names come from the declaration literal. Complete namespace, model kind/name, field kind, and identifier distinguish declarations; dependency occurrences distinguish repeated inputs and self-joins. A downstream model selects public names, never labels, hashes, or private CTE aliases. An unwrapped expression that is not a pass-through has a made name until it is declared with a name of your own; its type is its formula's, and a semantic model publishes no custom calculations. A window here is a dimension ([windows and custom calculations](vfs://guides/window.md#a-window-in-a-shared-model)).
 

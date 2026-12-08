@@ -11,27 +11,29 @@ A query's key holds its workspace's key and no folder ([Key concepts](vfs://guid
 
 Save a query with `publish_query`. A `kater` command, a tool and an answer name a query as `<workspace>/<name>`: its workspace's folder from the content root and its name (the person's own folder is `connection.folder` of `kater_start`), such as `connections/<connection>/users/<email>/workspaces/<workspace>/<name>`, or by its id (`rel1_…`). A mention names it by `<workspace>/<name>` alone. Never name a query by its file: a file of `queries/` can hold several queries and is not named after them. `list_accessible_workspaces` gives each query's `<workspace>/<name>` and id, and `kater query list <workspace>` gives the file that declares each one (`path`).
 
-Build a query through its operations, listed under [Public creation workflow](vfs://guides/public-creation-workflow.md): write it from the workspace's fields with `query.new` (`kater query new`), or from another query's fields with its `source`, or create it with `kater new query`, then add fields, filters and calculations with `edit.model`. `create_projection` writes a field over an expression you write: with no `name`, as `expression AS "Label"`, which takes the type its formula has; with a name, as a dimension, a measure or a custom calculation, such as the `segment` below. `field.declare` gives an output a name of your own. This page is the reference for the SQL they write, and for what no operation expresses.
+Build a query through its operations, listed under [Public creation workflow](vfs://guides/public-creation-workflow.md): write it from the workspace's fields with `query.new` (`kater query new`), or from another query's fields with its `source`, or create it with `kater new query`, then add fields, filters and calculations with `edit.model`. `create_projection` writes a field over an expression you write: with no `name`, as the expression (with an own-line `-- @label` when `label` is given), which takes the type its formula has; with a name, as a dimension, a measure or a custom calculation, such as the `segment` below. `field.declare` gives an output a name of your own. This page is the reference for the SQL they write, and for what no operation expresses.
 
 ## Final call sites
 
 | SQL | Role and identity | Local → exported type |
 | --- | --- | --- |
-| `MEASURE('rate', EVAL(s.refunds) / NULLIF(EVAL(s.revenue), 0)) AS "Refund rate"` | Declaration with query-owned key and linked dependencies. | measure → measure |
-| `DIMENSION('segment', s.region || ':' || s.channel) AS "Segment"` | Declaration with query-owned key. | dimension → dimension |
-| `CUSTOM_CALCULATION('revenue_rank', RANK() OVER (ORDER BY EVAL(s.revenue) DESC)) AS "Revenue rank"` | Declaration with query-owned key, computed over this query's result rows. | custom_calculation → custom_calculation |
-| `s.revenue` or `s.revenue AS "Revenue"` | Pass-through: the same measure, keeping the source measure key, with this query's context added. | measure → measure |
+| `MEASURE('rate', EVAL(s.refunds) / NULLIF(EVAL(s.revenue), 0))` | Declaration with query-owned key and linked dependencies (`AS` refused; use `-- @label` above for display label). | measure → measure |
+| `DIMENSION('segment', s.region \|\| ':' \|\| s.channel)` | Declaration with query-owned key (`AS` refused; use `-- @label` above for display label). | dimension → dimension |
+| `CUSTOM_CALCULATION('revenue_rank', RANK() OVER (ORDER BY EVAL(s.revenue) DESC))` | Declaration with query-owned key, computed over this query's result rows. | custom_calculation → custom_calculation |
+| `s.revenue` | Pass-through: the same measure, keeping the source measure key, with this query's context added. | measure → measure |
 | `EVAL(s.revenue)` | Evaluation preserving the source measure key and its own output occurrence. | measure → dimension |
 | `s.region` or `EVAL(s.region)` | Evaluation preserving the source dimension key. | dimension → dimension |
-| `s.refunds / NULLIF(s.revenue, 0) AS "Refund rate"` or `s.region || s.channel` | A made name from the formula, such as `div_nullif__refunds__revenue`, with its formula's type; AS gives the label only. | dimension → dimension |
-| `RANK() OVER (ORDER BY EVAL(s.revenue) DESC) AS revenue_rank` | Custom calculation with a made name. | custom_calculation → custom_calculation |
+| `s.refunds / NULLIF(s.revenue, 0)` or `s.region \|\| s.channel` | A made name from the formula, such as `div_nullif__refunds__revenue`, with its formula's type; use `-- @label` above for display label (`AS` is structural only). | dimension → dimension |
+| `RANK() OVER (ORDER BY EVAL(s.revenue) DESC)` | Custom calculation with a made name. | custom_calculation → custom_calculation |
 
 The roles are exactly declaration, evaluation, and custom_calculation; the last marks an output that a window computes. Field types are exactly measure, dimension, and custom_calculation, and the formula decides which, not the wrapper. A wrapper that disagrees with its formula gets a warning with a fix, and a `MEASURE` over a window is an error; see [windows and custom calculations](vfs://guides/window.md). One format or timeframe step around a single field keeps its identity ([dimensions](vfs://guides/dimension.md)); repeated operands, multi-input calculations, CASE, arithmetic and other transformations do not invent one. Invalid SQL, unresolved references, cycles, and illegal stages are diagnostics, never custom fallbacks.
 
 ```sql
 SELECT
-  MEASURE('sum__amount', KATER__SUM(s.amount)) AS "Revenue recipe",
-  EVAL(sum__amount) - EVAL(s.refunds) AS "Net revenue"
+  -- @label Revenue recipe
+  MEASURE('sum__amount', KATER__SUM(s.amount)),
+  -- @label Net revenue
+  EVAL(sum__amount) - EVAL(s.refunds)
 FROM workspace.sales AS s
 ```
 
@@ -42,7 +44,10 @@ WITH rates AS (
   SELECT EVAL(s.refunds, CLEAR()) / NULLIF(EVAL(s.revenue), 0) AS ratio
   FROM workspace.sales AS s
 )
-SELECT MEASURE('refund_rate', ratio) AS "Refund rate" FROM rates
+SELECT
+  -- @label Refund rate
+  MEASURE('refund_rate', ratio)
+FROM rates
 ```
 
 Transparent CTE reuse preserves the formula, linked inputs, and CLEAR on only the numerator. Unsupported relational stages fail explicitly; see [measures](vfs://guides/measure.md). A field with a made name is read by its own result grid, a chart and another query by that name.
@@ -84,7 +89,8 @@ A number custom calculation the query computes offers the six fixed conditions, 
 SELECT
   sales.region,
   EVAL(sales.revenue),
-  CUSTOM_CALCULATION('rank__revenue', KATER__RANK(sales.revenue, 'desc') OVER ()) AS "Revenue (Rank)"
+  -- @label Revenue (Rank)
+  CUSTOM_CALCULATION('rank__revenue', KATER__RANK(sales.revenue, 'desc') OVER ())
 FROM workspace.sales AS sales
 GROUP BY
   sales.region

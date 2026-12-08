@@ -9,7 +9,7 @@ This skill is Kater's guide `vfs://guides/dataset__kater.md`.
 
 Read `kater model show kater_dataset.NAME` for the dataset's card: its source database model, required filters and fields. A field's card shows its Expression and formula steps, derived from its SQL. Read the database model's card for the warehouse table and columns; each part's chip opens that part's own card in the portal.
 
-A standard dataset enriches one physical table under the central [model policy](vfs://guides/model-layer-rules.md). `kater sync --resource-type kater_dataset` writes it from the table's DDL and keeps what you add after the columns. Through the Kater MCP, `kater sync` runs only with `--dry-run`, so ask a person to run it. Every physical column must appear first, unchanged, in a `DIMENSION('physical_name', source.column)` declaration. The literal must keep the physical identifier's identity; AS is only a display label. An unquoted name is written in lower case, and a quoted one exactly, with SQL identifier/literal escaping, never slugging.
+A standard dataset enriches one physical table under the central [model policy](vfs://guides/model-layer-rules.md). `kater sync --resource-type kater_dataset` writes it from the table's DDL and keeps what you add after the columns. Through the Kater MCP, `kater sync` runs only with `--dry-run`, so ask a person to run it. Every physical column must appear first, unchanged, in a `DIMENSION('physical_name', source.column)` declaration. The literal must keep the physical identifier's identity; display labels live in own-line `-- @label <text>` directives above the declaration, and `AS` is refused on declarations. An unquoted name is written in lower case, and a quoted one exactly, with SQL identifier/literal escaping, never slugging.
 
 ```sql
 ---
@@ -17,17 +17,22 @@ name: orders
 model_type: kater_dataset
 ---
 SELECT
-  DIMENSION('id', orders.id) AS "Order ID",
-  DIMENSION('amount', orders.amount) AS "Amount",
-  DIMENSION('tax', orders.tax) AS "Tax",
-  DIMENSION('adjusted_amount', orders.amount + orders.tax) AS "Adjusted amount",
-  MEASURE('sum__amount', KATER__SUM(orders.amount)) AS "Revenue"
+  -- @label Order ID
+  DIMENSION('id', orders.id),
+  -- @label Amount
+  DIMENSION('amount', orders.amount),
+  -- @label Tax
+  DIMENSION('tax', orders.tax),
+  -- @label Adjusted amount
+  DIMENSION('adjusted_amount', orders.amount + orders.tax),
+  -- @label Revenue
+  MEASURE('sum__amount', KATER__SUM(orders.amount))
 FROM RAW.PUBLIC.ORDERS AS orders
 ```
 
 This example assumes ID, AMOUNT, and TAX are the complete physical schema. Sync wrote the first three declarations, the `aggregations.sum` operation wrote `sum__amount`, and `adjusted_amount` is written by hand, since no operation adds two fields. Missing, renamed, transformed, or reordered-after-additions bases fail correspondence validation. Add explicitly named calculations after the complete baseline instead of replacing it. Dataset fields have dataset-owned keys; only unchanged bases carry `db_col_name`. Measures and calculated dimensions retain named dependencies without claiming direct physical correspondence.
 
-A field's `field.classify` operation writes its classification directive, `format.display` its format, `format.style` and `format.highlight.add` how a table draws its cells (`-- @style` and `-- @highlight`, see [Dimension](vfs://guides/dimension.md)), and `field.not_additive_across` a measure's non-additive rule. Description, AI-context, business-question and tag directives are written by hand. A field's label is its AS. Dataset sync adds or renames bases from physical metadata while preserving authored additions and labels. It reports naming collisions and dependent reference changes; inspect the proposed transaction before applying it.
+A field's `field.classify` operation writes its classification directive, `format.display` its format, `format.style` and `format.highlight.add` how a table draws its cells (`-- @style` and `-- @highlight`, see [Dimension](vfs://guides/dimension.md)), and `field.not_additive_across` a measure's non-additive rule. Description, AI-context, business-question and tag directives are written by hand. A field's display label is an own-line `-- @label <text>` directive above the field (`field.relabel`). Dataset sync adds or renames bases from physical metadata while preserving authored additions and labels. It reports naming collisions and dependent reference changes; inspect the proposed transaction before applying it.
 
 Downstream, a bare selection passes both field kinds through with their keys, and `EVAL(orders.sum__amount)` publishes a measure's value. A new measure or named value built on it needs a name no field in its scope has, such as `DIMENSION('amount_value', EVAL(orders.sum__amount))`. See [measures](vfs://guides/measure.md), [physical datasets](vfs://guides/dataset__db.md), and [custom SQL datasets](vfs://guides/dataset_custom_sql__kater.md).
 

@@ -189,7 +189,7 @@ A spike's page can show a shape before the query behind it exists: a tag reads s
 {
   "fields": [
     {"name": "week", "label": "Week", "data_type": "date"},
-    {"name": "spend", "label": "Spend", "type": "measure", "format": "currency('USD', 0)"}
+    {"name": "spend", "label": "Spend", "type": "measure", "format": "currency('USD')"}
   ],
   "rows": [
     {"week": "2026-09-07", "spend": 12400},

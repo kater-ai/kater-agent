@@ -9,7 +9,7 @@ This skill is Kater's guide `vfs://guides/dataset_custom_sql__kater.md`.
 
 Read `kater model show kater_dataset.NAME` for its card. From starts with the SQL mark, which shows the custom SQL, then the database models it reads. Fields lists its dimensions and measures, each opening its field card with its own formula steps. The card describes the dataset's parts without reading its warehouse rows.
 
-Set `custom_sql: true` for one read-only query in the warehouse's own SQL, with CTEs and unions if you need them. A script, a statement that changes data and a native binding are refused with `sql_dataset_query_required`. In a person's own terminal, `kater new kater-dataset --custom-sql` writes the file and its starter body. Through the Kater MCP, write the whole file with `kater source write connections/<connection>/modeling/kater_objects/datasets/NAME.sql --text-file -` through `kater_apply`, after the person says yes. The SQL after that is yours to write. A write compiles it like any other, but leaves its text as you wrote it. Every final output requires `DIMENSION('name', expression)` or `MEASURE('name', expression)`. CTE aliases remain ordinary SQL. AS supplies a label and never creates a public name. Opaque tabular publication, final stars, and unwrapped final outputs fail with guidance to author an explicit final SELECT; returned headers cannot invent declarations.
+Set `custom_sql: true` for one read-only query in the warehouse's own SQL, with CTEs and unions if you need them. A script, a statement that changes data and a native binding are refused with `sql_dataset_query_required`. In a person's own terminal, `kater new kater-dataset --custom-sql` writes the file and its starter body. Through the Kater MCP, write the whole file with `kater source write connections/<connection>/modeling/kater_objects/datasets/NAME.sql --text-file -` through `kater_apply`, after the person says yes. The SQL after that is yours to write. A write compiles it like any other, but leaves its text as you wrote it. Every final output requires `DIMENSION('name', expression)` or `MEASURE('name', expression)` without `AS`. CTE aliases remain purely structural SQL. Display labels live in own-line `-- @label <text>` directives above the declaration and never create a public name. Opaque tabular publication, final stars, and unwrapped final outputs fail with guidance to author an explicit final SELECT; returned headers cannot invent declarations.
 
 ```sql
 ---
@@ -18,11 +18,16 @@ model_type: kater_dataset
 custom_sql: true
 ---
 SELECT
-  DIMENSION('order_id', o.id) AS "Order ID",
-  DIMENSION('amount', o.amount) AS "Amount",
-  MEASURE('revenue', SUM(amount)) AS "Revenue",
-  MEASURE('average_amount', AVG(amount)) AS "Average amount",
-  MEASURE('orders', COUNT(DISTINCT order_id)) AS "Orders"
+  -- @label Order ID
+  DIMENSION('order_id', o.id),
+  -- @label Amount
+  DIMENSION('amount', o.amount),
+  -- @label Revenue
+  MEASURE('revenue', SUM(amount)),
+  -- @label Average amount
+  MEASURE('average_amount', AVG(amount)),
+  -- @label Orders
+  MEASURE('orders', COUNT(DISTINCT order_id))
 FROM RAW.PUBLIC.ORDERS AS o
 ```
 
