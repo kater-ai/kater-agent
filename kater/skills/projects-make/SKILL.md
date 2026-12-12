@@ -46,7 +46,7 @@ kater new project paid_social_conversion \
   --asked "Why did Paid Social drop?" \
   --why "Paid Social conversion fell from 2.4% to 1.6% in two weeks, while its visits stayed the same. This project follows Paid Social conversion until it is back above 2%, or until Jun 28."
 kater timeline log <project folder> --kind note --title "Paid Social conversion fell after the new landing page" \
-  --capture "/app/<app key>/viewing?tab=<page>&slide=<slide>&select=<query name>:<from>..<to>" \
+  --capture "/app/<app key>?mode=view&tab=<page>&slide=<slide>&select=<query name>:<from>..<to>" \
   --link "/workspace/<workspace path>?view=dashboard" --link-title "Paid Social conversion dashboard" --file -
 ```
 
