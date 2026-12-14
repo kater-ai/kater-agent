@@ -20,7 +20,7 @@ A query that other people read, through a dashboard's tile, an app's chart, a Fo
 ## 1. Load the contract
 
 1. Read vfs://guides/query.md and vfs://guides/public-creation-workflow.md.
-2. List what a new query can pick, in one call. It reads what the last compile stored, and saves nothing.
+2. List what a new query can pick, in one call. It reads what the last compile kept, and saves nothing.
 
    ```
    kater query fields WORKSPACE

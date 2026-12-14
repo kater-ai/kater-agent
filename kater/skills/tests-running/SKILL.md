@@ -93,7 +93,7 @@ The fingerprint is each path's compiled SQL, with the columns nothing reads prun
 
 **The merge check is `kater test --select state:modified+ --state git:main --stale`.** It compiles only the tests a change could reach, and runs in the warehouse only those whose fingerprint moved since their last pass. Refusals are always checked, since they only compile. With no run records, as on a fresh CI checkout, every changed test runs.
 
-**An optional commit hook stays compile-only:** `kater test --select state:modified+ --state git:main --compile-only`, so it never waits on the warehouse; the shared compile store keeps its compiles warm. It fails only on a test that no longer compiles.
+**An optional commit hook stays compile-only:** `kater test --select state:modified+ --state git:main --compile-only`, so it never waits on the warehouse; the shared kept compile results keep those compiles warm. It fails only on a test that no longer compiles.
 
 `kater test list` lists tests with their last status (`--failing`, `--drafts`, `--stale`), and who added each one and when, from the content store's history: the author of the commit that wrote its `name:` line. The Sandbox's Test Suite shows their initials beside each test. Exit codes follow the CLI's: `0` every test passed, `1` a test failed or cannot run, `2` an invalid request. `--json` gives one item per test.
 
