@@ -102,7 +102,7 @@ Only an admin opens these pages.
 | Users | `/admin/settings/manage-users` | Invites, changes and removes the people of the organisation. | `user`, `q`, `new`, `remove`, `cancel` |
 | Check access | `/admin/settings/manage-users/check-access` | Checks what one person can read and change, folder by folder. | `user`, `path` |
 | Files & access | `/admin/settings/access` | Sees and changes who can open each folder and file. | `path` |
-| Attributes | `/admin/settings/permissions/attributes` | Sets the attributes that limit which rows a person reads. | `attribute` |
+| Attributes | `/admin/settings/permissions/attributes` | Sets the attributes that people and groups hold values of, which a row-access rule on a shared model reads to limit the rows a person reads. | `attribute` |
 | User Groups | `/admin/settings/permissions/user-groups` | Groups people, to give a group access. | `group` |
 | Organization | `/admin/settings/organization` | Changes the organisation's details, and its bug report settings with `tab=bug-reports`. | `tab` |
 | Connections | `/admin/settings/connections` | Lists the warehouse connections, and adds one. | `new`, `tab`, `step`, `connection` |
