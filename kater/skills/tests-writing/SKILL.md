@@ -49,7 +49,7 @@ GROUP BY
   ad_reporting.union__currency
 ```
 
-A test is `model_type: test`. Nothing reads it: it is not in pickers, completions, the Catalog or Explore. It compiles through the sandbox (`compile_through: sandbox` in the [model-layer rules](vfs://guides/model-layer-rules-promotion.md)): each path compiles as a query in the in-memory workspace Explore builds, rooted in the model and named after it. SQL that reads `semantic.ad_reporting` reads it through that root, so a test behaves exactly as a stakeholder's query does: grouping, `KATER__` conditions and `NOT_ADDITIVE_ACROSS` apply.
+A test is `model_type: test`. Nothing reads it: it is not in pickers, completions or the Catalog. It compiles through the sandbox (`compile_through: sandbox` in the [model-layer rules](vfs://guides/model-layer-rules-promotion.md)): each path compiles as a query in an in-memory workspace, rooted in the model and named after it. SQL that reads `semantic.ad_reporting` reads it through that root, so a test behaves exactly as a stakeholder's query does: grouping, `KATER__` conditions and `NOT_ADDITIVE_ACROSS` apply.
 
 ## Keys
 

@@ -30,7 +30,7 @@ kater test generate semantic.ad_reporting --window union__date_day=2026-07-01..2
 
 Every draft has `draft: true` and no `description`: only you know what you checked its numbers against. Check each one, add a `description`, then `kater test update REF NAME --checked`. When your own file and the shared one both have a test of that name, `--file PATH` says which.
 
-**`--from-questions`** also turns each of the model's `business_questions` into a picker test, through the generation Explore uses: a language model proposes the `query.new` request that answers it, and the writer writes, compiles and runs it once, held to the same window. Each draft keeps its `question`, so a rerun skips the questions the file already answers. A question the model's fields cannot answer, or whose query fails, is reported, not written. It needs the model provider Explore uses, such as the local Codex companion. `kater test readiness` says how many of the model's questions a checked test answers, which informs and never blocks hand-off.
+**`--from-questions`** also turns each of the model's `business_questions` into a picker test, through a language model: it proposes the `query.new` request that answers it, and the writer writes, compiles and runs it once, held to the same window. Each draft keeps its `question`, so a rerun skips the questions the file already answers. A question the model's fields cannot answer, or whose query fails, is reported, not written. It needs a model provider, such as the local Codex companion. `kater test readiness` says how many of the model's questions a checked test answers, which informs and never blocks hand-off.
 
 ## Editor help
 

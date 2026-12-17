@@ -31,7 +31,7 @@ How to make a field on a query the way the new-field form does. The form, `kater
 }
 ```
 
-It answers `step`, the first step left open, with that step's choices in the form's own words, and the answer's `revision` is the query's. Where the chart is not a file, send the target it is instead of `document`: an unsaved query as `draft_query`, an Explore card as `card`, or a result's Explore recipe as `recipe`.
+It answers `step`, the first step left open, with that step's choices in the form's own words, and the answer's `revision` is the query's. Where the chart is not a file, send the target it is instead of `document`: or an unsaved query as `draft_query`.
 
 A `status` of `refused` means the form makes or changes no field there, such as on a warehouse table: say its `problem`, do what its `next_step` says, and send nothing more for that field.
 

@@ -23,8 +23,8 @@ Use this for a first look at the data, or at a part of it the person has not use
    - **Workspaces and apps:** `kater invoke workspace.browse` and `kater invoke app.browse` with `show: all`.
    - Pick the two or three models that fit the focus, or the person's metrics, best.
 3. **Say what is here** in a few lines of business words: what each of those models covers, how fresh it is when `connection_context.md` says, and the workspaces and apps built on it. Never list every field or file.
-4. **Find three questions it answers now,** each from a verified definition. Look, in order, at queries that return its verified fields, then the model's Explore tour (`kater explore tour MODEL --scope connections/<connection>/modeling`: its Headlines and Questions), then its `business_questions`. Pick the three that matter most to this person.
-5. **Answer each one.** Run it once, `kater run --select QUERY_PATH` or the Explore card's preview, and give the answer in one line with the result it came from. Never type a figure in.
+4. **Find three questions it answers now,** each from a verified definition. Look, in order, at queries that return its verified fields, then the `business_questions` in the model's frontmatter. Pick the three that matter most to this person.
+5. **Answer each one.** For a query that answers it, run it once with `kater run --select QUERY_PATH`. For a business question no query answers, write one statement in a scratch file of the person's brainstorm folder, from the model's fields as [Sandbox scratch files](vfs://guides/sandbox-scratch-files.md#writing-a-statement) says (`kater new scratch`, then `kater scratch statement.write` and `kater scratch append`), and run it with `kater run --select FILE`. Give the answer in one line with the result it came from. Never type a figure in.
 6. **Say what is thin,** in one line: a model with no description, or a metric the person watches that nothing defines, and who could fix it.
 7. **Point to what is next:** show an answer in Kater in a new tab (`kater open --new`), `/brief-me` for what moved, or `/compare` to set two periods side by side.
 

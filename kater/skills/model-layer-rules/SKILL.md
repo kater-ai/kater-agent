@@ -15,7 +15,7 @@ The policy governs compiler validation, source discovery, creation, and runtime 
 
 A relation's key is the one that [Key concepts](vfs://guides/concepts.md) describes, and no key holds a file path; `docs/object-identity.md` has the parts of each kind's key. A `local` key is an internal lexical identity: its owning top-level key, the scopes it sits in and its name; `local` is never authored frontmatter.
 
-Source browsing lists physical declarations. Shared browsing lists Kater datasets and reusable semantics. A browsing list is not permission to select a source: pickers require an explicit active consumer type, namespace, and custom SQL variant. Missing active context cannot grant source eligibility. Editing exclusion compares complete identities, including kind and name; hiding a query also hides charts whose declared parent is that exact query. Source retains its own read-only catalog entry. Chart pickers additionally require the exact declared parent key. Merely choosing a path named `.kater/sandbox` grants no exception; The service supplies a server-created ephemeral workspace rooted in one shared semantic or Kater dataset for anonymous Explore.
+Source browsing lists physical declarations. Shared browsing lists Kater datasets and reusable semantics. A browsing list is not permission to select a source: pickers require an explicit active consumer type, namespace, and custom SQL variant. Missing active context cannot grant source eligibility. Editing exclusion compares complete identities, including kind and name; hiding a query also hides charts whose declared parent is that exact query. Source retains its own read-only catalog entry. Chart pickers additionally require the exact declared parent key. Merely choosing a path named `.kater/sandbox` grants no exception; The service supplies a server-created ephemeral workspace rooted in one shared semantic or Kater dataset for a Sandbox statement.
 
 The Python adapter is `kater_model_contracts.model_rules`; the editor adapter is `packages/kater-ui/src/workspace-panel/protocol/model-rules.ts`. Both run the common acceptance fixture at `tests/fixtures/model-policy.json`. Creation menus use `authoring_contexts`; compiler and insertion permissions use `layers.<layer>.models.<model_type>`, selecting the `custom_sql` variant only when explicitly true.
 
@@ -23,5 +23,5 @@ A shared model is named by its typed address, `<kind>.<name>`, such as `semantic
 
 ## The parts
 
-- **Explore and the Catalog, the Sandbox, custom calculations and promotion:** [Explore, the Sandbox, custom calculations and promotion](vfs://guides/model-layer-rules-promotion.md).
+- **The Sandbox, custom calculations and promotion:** [The Sandbox, custom calculations and promotion](vfs://guides/model-layer-rules-promotion.md).
 - **Named final fields, metadata and addresses, replacement and caches, shared definitions, a workspace's lifecycle, the active authoring scope and key directives:** [fields, addresses and caches](vfs://guides/model-layer-rules-fields.md).

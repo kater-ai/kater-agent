@@ -109,7 +109,7 @@ A copy of a workspace is a real workspace in the topic's folder, `brainstorm/<to
 - **Make a query in it** by [query authoring](vfs://guides/query-authoring.md), with the copy's full path as the workspace: `kater query fields COPY`, then `kater query new COPY --request-file -`, with no `namespace` in the request: the command sends the copy's. Change it with `kater model edit`, as the skill says.
 - **A save never fails.** A copy's file saves even when it does not compile, and the result's `errors` say what is wrong. A typed edit on a broken file refuses and says why.
 - **A scratch statement reads it by its full address,** `workspace."connections/<connection>/users/<email>/brainstorm/<topic>/workspaces/<name>".<root name>`, where the root name is the copy's folder name, which its `workspace.sql`'s `name` repeats. `sandbox.statement.write` with the copy as its `workspace` writes it for you. `workspace.<name>` reads your real workspace or a connection workspace, never a copy.
-- **It stays in the folder.** Workspace lists mark it `brainstorm`, and nothing offers it: not the Catalog, Explore, Add to or a workspace picker. An app outside `brainstorm/` never reads it; a page in your brainstorm folder may.
+- **It stays in the folder.** Workspace lists mark it `brainstorm`, and nothing offers it: not the Catalog, Add to or a workspace picker. An app outside `brainstorm/` never reads it; a page in your brainstorm folder may.
 - **Open it** in the portal at `/workspace/<its full path>`, or from its files in the Sandbox with Open in app.
 
 ## Applying a copy
