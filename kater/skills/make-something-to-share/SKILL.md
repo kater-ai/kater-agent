@@ -9,7 +9,9 @@ This skill is Kater's guide `vfs://guides/make-something-to-share.md`.
 
 Turn what the person found, or what they ask for, into something other people open: a project, a dashboard, a report, an app, and a PDF or a PowerPoint of it. Every figure on it is live in Kater and one click from its source.
 
-**Lessons.** When `kater ai-tools list` names `lessons` for this skill, read that file before you start and follow it: it is what this organisation learned using this skill. Record a new lesson about using it there, as vfs://guides/lessons.md says.
+**Rules.** When `kater ai-tools list` names `rules` for this skill, read that file before you start and follow it: it is the team's own rules for this skill, and they win over this guide, except what the backend enforces. Record a new rule about using it there, as vfs://guides/record-a-rule.md says.
+
+**Before you make a page a person reads,** read [design](vfs://guides/design.md).
 
 ## What to read
 
@@ -41,10 +43,11 @@ Read the page that matches before you make or change anything. Read several at o
 ## How to make it
 
 1. **Start from what exists.** Search for a dashboard, a report or an app that already shows it, the data team's first. Change or copy that one before you make a new one, and say which one you started from.
-2. **Draft it where only the person sees it,** in [their brainstorm folder](vfs://guides/brainstorm.md), and show it.
-3. **Say what you will make and ask once,** in one list: the project, the workspace, the dashboard, the report. When the person already said what to make, such as "Yes, make it a project", that is their yes for it. When they change one part, such as a report in place of a PowerPoint, make that part as they say.
-4. **Make it through `kater_apply`.** A project comes first, then what belongs in it, each added to the project.
-5. **Give each thing as a link,** with the `app_url` its result gave, and one line that says what it is for.
-6. **Offer what comes next:** to share it with someone, or a new one on a schedule ([Keep me posted](vfs://guides/keep-me-posted.md)).
+2. **A report or a deck is a copy of the data team's.** When the data team has a report that draws the same numbers, such as their weekly report on that channel, yours is a copy of it, even when yours is about one week or one fall in those numbers: `kater new app <name> --duplicate-from <its folder> --workspace <the person's own workspace> --label "<title>"`, which makes its snapshot workflow too. Keep its charts and layout. Its sentences say what happened, why and what to do next, written as [Projects: documents](vfs://guides/projects-documents.md) says, so run that workflow as soon as the page is written. Make a page from a template (`--start`) only when no report draws those numbers.
+3. **Draft it where only the person sees it,** in [their brainstorm folder](vfs://guides/brainstorm.md), and show it.
+4. **Say what you will make and ask once,** in one list: the project, the workspace, the dashboard, the report. When the person already said what to make, such as "Yes, make it a project", that is their yes for it. When they change one part, such as a report in place of a PowerPoint, make that part as they say.
+5. **Make it through `kater_apply`.** A project comes first, then what belongs in it, each added to the project. The workspace and the dashboard are the ones you drafted while you looked: a dashboard not yet drafted is `kater dashboard fill <workspace>`.
+6. **Give each thing as a link,** with the `app_url` its result gave, and one line that says what it is for. After research, that is four links: the project, the workspace you saved the questions in, its dashboard and the report.
+7. **Offer what comes next:** to share it with someone, or a new one on a schedule ([Keep me posted](vfs://guides/keep-me-posted.md)).
 
-A report or a deck says what happened, why and what to do next. Each number in it is a Kater tag with its source ([Sources](vfs://guides/app-sources.md)), never typed. A number that the data team has not checked says so.
+A report or a deck says what happened, why and what to do next.

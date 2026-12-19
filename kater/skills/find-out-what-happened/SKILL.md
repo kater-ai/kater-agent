@@ -7,9 +7,11 @@ This skill is Kater's guide `vfs://guides/find-out-what-happened.md`.
 
 # Find out what happened
 
-Answer a question about the company's numbers, say how each number is made, and say which ones the data team has not checked yet. The person asks in their own words and gets an answer with its sources, never a ticket.
+Answer a question about the company's numbers, say how each number is made, and say which ones the data team has not checked yet. The person asks in their own words and gets an answer with its sources, never a ticket. Every number of an answer is cited before it is written, a number read with a connected tool too ([Sources of an answer](vfs://guides/sources.md)).
 
-**Lessons.** When `kater ai-tools list` names `lessons` for this skill, read that file before you start and follow it: it is what this organisation learned using this skill. Record a new lesson about using it there, as vfs://guides/lessons.md says.
+**Rules.** When `kater ai-tools list` names `rules` for this skill, read that file before you start and follow it: it is the team's own rules for this skill, and they win over this guide, except what the backend enforces. Record a new rule about using it there, as vfs://guides/record-a-rule.md says.
+
+**Before you make a page a person reads,** read [design](vfs://guides/design.md).
 
 ## What to read
 
@@ -19,10 +21,11 @@ A question such as "How much did we spend last week?" needs only [A figure over 
 | --- | --- |
 | "Why did it change?", "What is going on here?", what drove a figure, what happened in some periods | [Why a figure changed](vfs://guides/diagnose.md) |
 | About a chart, or a part of it they selected, from a prompt that Ask AI copied | [A question about a chart](vfs://guides/chart-question.md), then [Why a figure changed](vfs://guides/diagnose.md) when it is a why |
-| One complex question that needs its own plan, several queries and a review | [Deep analysis](vfs://guides/deep-analysis.md) |
+| One complex question, other than why a figure changed, that needs its own plan, several queries and a review | [Deep analysis](vfs://guides/deep-analysis.md) |
 | "Check the work" of an analysis that is finished | [Review an analysis](vfs://guides/review-analysis.md) |
 | "Is my threshold still right?" of an analysis that was reviewed | [Calibrate an analysis's parameters](vfs://guides/calibrate-analysis-parameters.md) |
 | "How are we defining that?", "How is this calculated?" | [Explain a metric](vfs://guides/explain.md) |
+| Where a number came from, or a number read with a connected tool such as Tableau or a sheet | [Sources of an answer](vfs://guides/sources.md) |
 | For the definition as an Excel formula, or a formula as a column | [Excel formulas](vfs://guides/excel-formulas.md) |
 | To compare this month with last month, or any two periods | [Compare two periods](vfs://guides/compare.md) |
 | "Is this number right?", why two numbers disagree, or whether their own SQL or definitions match Kater's and what they can reuse | [Check a number](vfs://guides/check.md) |
@@ -48,7 +51,7 @@ Write it as a query in one of the person's own workspaces that reads the measure
 - **Say what every figure keeps.** `kater query fields` and `kater run` name the required filters of what a query reads, such as "Currency is USD", and a measure whose field `holds` a dimension, such as one Currency for each row, is split by it. Name each in the answer in words, such as "in US dollars", so the person knows what the figure counts. A run takes the person's own choices for the query's page, and each result's `filters` says which: say each one that is not the file's, such as "with Big orders off, as you keep it", so they know the figure is theirs and not what everyone sees ([filters](vfs://guides/filters.md)).
 - **Say through which day a period runs** when it is the newest one and not complete, such as "October 1 to 19". Get the last day in the data from a query of its own with one pick, the date with `aggregations.max` and no period: a pick of the date beside a period gives one last day for each period.
 
-Answer with no plan and no question, such as: "The newest full week in your data is Oct 5 to 11: [$61,117](app_url) on ads, up [17.8%](app_url) from [$51,872](app_url) the week before. The week of Oct 12 is not in yet." Quote each figure as the result gives it: never work out the change yourself. Make each figure a link with the `app_url` its run gives, and end with **Sources**, what `kater cite` returns, as Kater's instructions say.
+Answer with no plan and no question, such as: "The newest full week in your data is Oct 5 to 11: [$61,117](app_url) on ads, up [17.8%](app_url) from [$51,872](app_url) the week before. The week of Oct 12 is not in yet." Quote each figure as the result gives it: never work out the change yourself. Make each figure a link with the `app_url` its run gives, and end with **Sources**, as `kater cite` says.
 
 ## The same number the team sees
 

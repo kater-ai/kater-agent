@@ -9,7 +9,9 @@ This skill is Kater's guide `vfs://guides/build-and-check-a-semantic-model.md`.
 
 Build, change and test the definitions that everyone's numbers come from, check what a person asked the data team for, and move work here from another tool. It is for the data team: the person can edit the shared models, or is asked to check one.
 
-**Lessons.** When `kater ai-tools list` names `lessons` for this skill, read that file before you start and follow it: it is what this organisation learned using this skill. Record a new lesson about using it there, as vfs://guides/lessons.md says.
+**Rules.** When `kater ai-tools list` names `rules` for this skill, read that file before you start and follow it: it is the team's own rules for this skill, and they win over this guide, except what the backend enforces. Record a new rule about using it there, as vfs://guides/record-a-rule.md says.
+
+**Before you make a page a person reads,** read [design](vfs://guides/design.md).
 
 ## What to read
 

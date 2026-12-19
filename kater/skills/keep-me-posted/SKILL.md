@@ -9,7 +9,9 @@ This skill is Kater's guide `vfs://guides/keep-me-posted.md`.
 
 Tell the person when something matters, without their asking again: follow a number, or run work on a schedule. Also keep what they want remembered about them.
 
-**Lessons.** When `kater ai-tools list` names `lessons` for this skill, read that file before you start and follow it: it is what this organisation learned using this skill. Record a new lesson about using it there, as vfs://guides/lessons.md says.
+**Rules.** When `kater ai-tools list` names `rules` for this skill, read that file before you start and follow it: it is the team's own rules for this skill, and they win over this guide, except what the backend enforces. Record a new rule about using it there, as vfs://guides/record-a-rule.md says.
+
+**Before you make a page a person reads,** read [design](vfs://guides/design.md).
 
 ## What to read
 
@@ -26,7 +28,7 @@ Read the page that matches before you set anything up.
 | What is in their Daily brief, or to change it | [Brief me](vfs://guides/brief-me.md) |
 | "Remember this about me", "set up what you remember about me", "what do you know about me", "forget that" | [About you](vfs://guides/about-me.md) |
 | "Finish setting up Kater with me", a first chat with someone new | [Onboard](vfs://guides/onboard.md) |
-| "From now on …", a correction, what worked after a long search | [Lessons](vfs://guides/lessons.md) |
+| "From now on …", a correction, what worked after a long search | [Record a rule](vfs://guides/record-a-rule.md) |
 
 ## Which one
 
