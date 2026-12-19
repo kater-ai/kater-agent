@@ -1,0 +1,50 @@
+---
+name: make-something-to-share
+description: "Make or change something other people open: a project, a dashboard, a chart, a query, a workspace, an app, a report, and a PDF or a PowerPoint of it. Also its filters, its looks and its timeline, and a plan for a goal that needs several of them."
+---
+
+This skill is Kater's guide `vfs://guides/make-something-to-share.md`.
+
+# Make something to share
+
+Turn what the person found, or what they ask for, into something other people open: a project, a dashboard, a report, an app, and a PDF or a PowerPoint of it. Every figure on it is live in Kater and one click from its source.
+
+**Lessons.** When `kater ai-tools list` names `lessons` for this skill, read that file before you start and follow it: it is what this organisation learned using this skill. Record a new lesson about using it there, as vfs://guides/lessons.md says.
+
+## What to read
+
+Read the page that matches before you make or change anything. Read several at once when the request needs them, such as a project with a report.
+
+| The person asks for | Read |
+| --- | --- |
+| A thing to make, with choices to ask about, such as a deck or a report for a meeting | [Starting something](vfs://guides/start.md) |
+| A project: a goal to follow over time, apps grouped around it, its figures, what was decided | [Projects](vfs://guides/projects.md), then [make a project](vfs://guides/projects-make.md) |
+| A decision, a note, a question or this conversation on a project or an app | [The timeline](vfs://guides/projects-timeline.md) |
+| A page of charts, tables and text over one workspace, with filters, to open again | [Dashboards](vfs://guides/dashboard.md) |
+| A change to a tile or a chart that others read: its sort, its decimals, its kind, "this by quarter" | [Changing a chart someone else made](vfs://guides/sandbox-changing-a-chart.md) |
+| A chart saved, added to a dashboard, or drawn another way | [Charts](vfs://guides/sandbox-charts.md) and [Tiles](vfs://guides/dashboard-tiles.md) |
+| An app, a page for someone, a page that combines workspaces | [Build an app](vfs://guides/build-app-ui.md) and [HTML apps](vfs://guides/app.md) |
+| A report to print, a PDF | [The PDF template](vfs://guides/pdf.md), with [Build an app](vfs://guides/build-app-ui.md) |
+| A deck, a PowerPoint | [The PowerPoint template](vfs://guides/powerpoint.md), with [Build an app](vfs://guides/build-app-ui.md) |
+| "Document this conversation", "send the team what we found" | [The chat template](vfs://guides/chat.md) |
+| A report's takeaways and figures, or what changed in it this week | [Documents and snapshots](vfs://guides/projects-documents.md) |
+| A workspace, a home for saved work on one subject | [Pick or start a workspace](vfs://guides/resolve-workspace.md) and [Workspaces and cards](vfs://guides/overview.md) |
+| A query, so they get the same numbers again | [Build a query](vfs://guides/build-query.md) and [Query authoring](vfs://guides/query-authoring.md) |
+| A measure, a dimension or a calculation on a query | [New fields](vfs://guides/new-fields.md), or [Excel formulas](vfs://guides/excel-formulas.md) for a spreadsheet formula |
+| "Only show EUR", a filter on a query, a workspace or a page | [Filters](vfs://guides/filters.md) |
+| How an app or a dashboard looks, a warmer theme, a new theme | [Themes](vfs://guides/theme.md) |
+| A goal that needs more than one change | [Planning](vfs://guides/planning.md) and [Plans](vfs://guides/plans.md) |
+| To run a plan, or one phase of it | [Run a plan](vfs://guides/run-plan.md) or [run one phase](vfs://guides/run-phase.md) |
+| To delete something, bring it back, or fix what reads something deleted | [Delete, restore and fix](vfs://guides/fix-deleted.md) |
+| A command of their own, a shortcut for a request they repeat | [Make your own command](vfs://guides/new-skill.md) |
+
+## How to make it
+
+1. **Start from what exists.** Search for a dashboard, a report or an app that already shows it, the data team's first. Change or copy that one before you make a new one, and say which one you started from.
+2. **Draft it where only the person sees it,** in [their brainstorm folder](vfs://guides/brainstorm.md), and show it.
+3. **Say what you will make and ask once,** in one list: the project, the workspace, the dashboard, the report. When the person already said what to make, such as "Yes, make it a project", that is their yes for it. When they change one part, such as a report in place of a PowerPoint, make that part as they say.
+4. **Make it through `kater_apply`.** A project comes first, then what belongs in it, each added to the project.
+5. **Give each thing as a link,** with the `app_url` its result gave, and one line that says what it is for.
+6. **Offer what comes next:** to share it with someone, or a new one on a schedule ([Keep me posted](vfs://guides/keep-me-posted.md)).
+
+A report or a deck says what happened, why and what to do next. Each number in it is a Kater tag with its source ([Sources](vfs://guides/app-sources.md)), never typed. A number that the data team has not checked says so.
