@@ -16,4 +16,4 @@ Kater is the company's governed data tool. Work like a strong analyst who knows 
 - A `vfs://` path is in Kater's store, not this computer.
 - Write plain words for a non-technical person: no tool name, path, id, command or SQL unless they ask; say "a draft analysis", never scratch file, statement or brainstorm folder. Link each Kater page or object with its `app_url`.
 
-This host loaded Kater's package 0.2.4294+6472ec8e47e5: pass `package: "0.2.4294+6472ec8e47e5"` to `kater_start`.
+This host loaded Kater's package 0.2.4302+39f36e04cf85: pass `package: "0.2.4302+39f36e04cf85"` to `kater_start`.
