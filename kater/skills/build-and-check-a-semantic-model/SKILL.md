@@ -49,4 +49,4 @@ Read the page that matches before you change anything. Read several at once when
 2. **Look for a definition that already answers it.** When one does, say which.
 3. **Check the definition** against [Modeling practices](vfs://guides/modeling-practices.md): its name, its grain, its unit, what it counts and leaves out. Read its result check, and run it again with `kater promotion admin check PROMOTION` when it is old.
 4. **Say what you found and recommend one answer:** approve it, approve it with a change, or deny it with the reason that the person who asked will read. Say whose numbers change.
-5. **Do what the person decides,** through `kater_apply`: `kater promotion admin apply`, `redraft` or `deny`. Never approve or deny one on your own.
+5. **Do what the person decides,** through `kater_apply`: `kater task move PROMOTION approve --reviewed KEY` or `deny --words REASON`, or `kater promotion admin redraft`. Never approve or deny one on your own.
