@@ -1,6 +1,6 @@
 ---
 name: keep-me-posted
-description: "Tell the person when something matters: follow a number, or run a report, a brief or other steps on a schedule, and change, pause or stop one. Also remember what they say about themselves or how they want things done."
+description: "Tell the person when something matters: follow a number, or run a report, a brief or other steps on a schedule, and change, pause or stop one. Also send (push) rows to HubSpot, Klaviyo or a webhook. Also remember what they say about themselves or how they want things done."
 ---
 
 This skill is Kater's guide `vfs://guides/keep-me-posted.md`.
@@ -23,6 +23,7 @@ Read the page that matches before you set anything up.
 | "Draw a line at 3", "show the average" on a chart | [Follow and markers](vfs://guides/follow.md) |
 | "Send me a new one each morning", a report or a deck that gets new numbers on a schedule | [Schedule a workflow](vfs://guides/schedule-workflow.md) and [Documents and snapshots](vfs://guides/projects-documents.md) |
 | A weekly digest, a Monday brief, a brief of the numbers they follow | [Digest](vfs://guides/digest.md) |
+| "Send these rows to Klaviyo", "push this to HubSpot every morning" | [Workflows](vfs://guides/workflows.md), Pushes |
 | "Each Friday, check …", steps that run on their own, or a change, a pause or a stop of one that does | [Schedule a workflow](vfs://guides/schedule-workflow.md); [Workflows](vfs://guides/workflows.md) has each kind's file |
 | One query's fresh figures in Slack at a set time | [Schedule a Slack DM](vfs://guides/schedule.md) |
 | What is in their Daily brief, or to change it | [Brief me](vfs://guides/brief-me.md) |
