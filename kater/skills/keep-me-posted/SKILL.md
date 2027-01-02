@@ -21,7 +21,7 @@ Read the page that matches before you set anything up.
 | --- | --- |
 | "Tell me when it changes", "keep an eye on this", "follow this", "tell me if it drops below 3" | [Follow and markers](vfs://guides/follow.md) |
 | "Draw a line at 3", "show the average" on a chart | [Follow and markers](vfs://guides/follow.md) |
-| "Send me a new one each morning", a report or a deck that gets new numbers on a schedule | [Schedule a workflow](vfs://guides/schedule-workflow.md) and [Documents and snapshots](vfs://guides/projects-documents.md) |
+| "Send me a new one each morning", a report or a deck that gets new numbers on a schedule | [Schedule a workflow](vfs://guides/schedule-workflow.md) and [Documents and snapshots](vfs://guides/documents.md) |
 | A weekly digest, a Monday brief, a brief of the numbers they follow | [Digest](vfs://guides/digest.md) |
 | "Send these rows to Klaviyo", "push this to HubSpot every morning" | [Workflows](vfs://guides/workflows.md), Pushes |
 | "Each Friday, check …", steps that run on their own, or a change, a pause or a stop of one that does | [Schedule a workflow](vfs://guides/schedule-workflow.md); [Workflows](vfs://guides/workflows.md) has each kind's file |

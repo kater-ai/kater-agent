@@ -32,7 +32,7 @@ A question such as "How much did we spend last week?" needs only [A figure over 
 | "Brief me", what changed since a date, how things are going, what stands out today, what is in their Daily brief | [Brief me](vfs://guides/brief-me.md) |
 | What a model, a workspace or a query is made of, or what a kept run read and made | [Workspaces and cards](vfs://guides/overview.md) |
 | "What can I ask?", "show me what I can ask of this data", a tour of the data | [Tour](vfs://guides/tour.md) |
-| What waits for them: a draft to review, a takeaway to act on, a question to answer | [Projects](vfs://guides/projects.md) |
+| What waits for them: a draft to review, a takeaway to act on, a question to answer | [The inbox](vfs://guides/inbox.md) |
 | "Where do I …", "take me to …", "show me … in Kater", who can open something | [The Kater portal](vfs://guides/portal.md) |
 | For something that is wrong in Kater, or that it should do | [Send feedback](vfs://guides/send-feedback.md) |
 
